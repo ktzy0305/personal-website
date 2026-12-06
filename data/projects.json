@@ -1,42 +1,58 @@
 [
   {
+    "id": "burnout-support-bot",
     "name": "Burnout Support Bot",
-    "description":
-      "An empathetic companion that helps users identify burnout, journal their gratitude, and reclaim balance through conversational therapy.",
+    "description": "An empathetic companion that helps users identify burnout, journal their gratitude, and reclaim balance through conversational therapy.",
     "imageUrl": "/images/projects/burnout_support.jpeg",
     "imageWidth": 120,
     "imageHeight": 120,
     "url": "https://devpost.com/software/burnout-support",
-    "tags": ["DeepFace", "FAISS", "Langchain", "LlamaIndex", "MistralAI"]
+    "tags": [
+      "DeepFace",
+      "FAISS",
+      "Langchain",
+      "LlamaIndex",
+      "MistralAI"
+    ]
   },
   {
+    "id": "volunteerus",
     "name": "VoluNteerUS",
-    "description":
-      "A volunteering platform with robust volunteering management features for NUS students to sign up for volunteering opportunities and management from student clubs and organizations to manage volunteering events.",
+    "description": "A volunteering platform with robust volunteering management features for NUS students to sign up for volunteering opportunities and management from student clubs and organizations to manage volunteering events.",
     "imageUrl": "/images/projects/volunteerus.png",
     "imageWidth": 160,
     "imageHeight": 120,
     "url": "https://volunteer-us.netlify.app/",
-    "tags": ["React", "NestJS", "MongoDB"]
+    "tags": [
+      "React",
+      "NestJS",
+      "MongoDB"
+    ]
   },
   {
+    "id": "gastronome",
     "name": "Gastronome",
-    "description":
-      "A meal planning application focused on promoting healthier lifestyles by providing personalized meal and diet recommendations tailored to user preferences.",
+    "description": "A meal planning application focused on promoting healthier lifestyles by providing personalized meal and diet recommendations tailored to user preferences.",
     "imageUrl": "/images/projects/gastronome.png",
     "imageWidth": 120,
     "imageHeight": 120,
     "url": "https://gastronomecc.github.io/gastronome-site/",
-    "tags": ["Android", "Firebase"]
+    "tags": [
+      "Android",
+      "Firebase"
+    ]
   },
   {
+    "id": "backtogoal",
     "name": "BackToGoal",
-    "description":
-      "An innovative running application that leverages real-time pace data to intelligently predict and signal users when it's time to head back.",
+    "description": "An innovative running application that leverages real-time pace data to intelligently predict and signal users when it's time to head back.",
     "imageUrl": "/images/projects/BackToGoal.png",
     "imageWidth": 120,
     "imageHeight": 120,
     "url": "https://github.com/ktzy0305/BackToGoal",
-    "tags": ["iOS", "MapKit"]
+    "tags": [
+      "iOS",
+      "MapKit"
+    ]
   }
 ]

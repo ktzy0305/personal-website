@@ -1,0 +1,32 @@
+{
+  "name": "Kevin Toh",
+  "headline": "AI Engineer",
+  "rotatingTitles": ["Software Engineer", "AI Engineer", "ML Researcher"],
+  "tagline": "Turning deep-learning research into systems that ship and actually help people.",
+  "about": {
+    "lead": "I build systems that",
+    "highlight": "perceive and reason",
+    "rest": "across modalities — encoding, aligning and fusing text, image and sound. Associate Software Engineer at Razer, CS graduate from NUS."
+  },
+  "availability": "Open to collaborations",
+  "education": [
+    {
+      "institution": "National University of Singapore (NUS)",
+      "field": "Computer Science",
+      "status": "Graduate"
+    }
+  ],
+  "siteUrl": "https://www.kevintoh.cc",
+  "socialLinks": [
+    { "id": "github", "label": "GitHub", "url": "https://github.com/ktzy0305", "professional": true },
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/kevintohhh/", "professional": true },
+    { "id": "instagram", "label": "Instagram", "url": "https://www.instagram.com/kevintohhh", "professional": false }
+  ],
+  "email": null,
+  "resume": {
+    "title": "Kevin Toh — Résumé",
+    "path": "/docs/kevin_resume.pdf",
+    "format": "PDF",
+    "mimeType": "application/pdf"
+  }
+}
