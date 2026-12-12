@@ -40,6 +40,12 @@ describe("buildLlmsTxt", () => {
     expect(txt).not.toMatch(/imageUrl|\/images\//);
   });
 
+  it("advertises exactly the tool names it is given, and nothing when none are", () => {
+    const withTools = buildLlmsTxt({ toolNames: ["get_profile", "get_contact"] });
+    expect(withTools).toContain("WebMCP tools (get_profile, get_contact) when https://www.kevintoh.cc");
+    expect(txt).not.toContain("WebMCP tools");
+  });
+
   it("omits sections with no entries", () => {
     const bare = buildLlmsTxt({
       content: { ...portfolioContent, projects: [], profile: { ...portfolioContent.profile, resume: null, socialLinks: [] } },

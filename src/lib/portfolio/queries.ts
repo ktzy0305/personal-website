@@ -7,7 +7,12 @@
  */
 import { portfolioContent, type PortfolioContent } from "./content";
 import { compact, containsPhrase, dateRank, normalize, sameLabel, tokenize } from "./text";
-import type { WorkExperience } from "@/types/workexperience";
+import {
+  RESEARCH_CATEGORIES,
+  type Publication,
+  type ResearchCategory,
+  type WorkExperience,
+} from "@/types/workexperience";
 import type { Project } from "@/types/project";
 
 export const DEFAULT_LIMIT = 5;
@@ -84,8 +89,6 @@ export type ProjectLookup =
   | { status: "ambiguous"; candidates: { id: string; name: string }[] }
   | { status: "not_found"; availableProjectIds: string[]; suggestions: string[] };
 
-export type ResearchCategory = "research_internship" | "research_engineering";
-
 export type ResearchRecord = {
   id: string;
   title: string;
@@ -95,8 +98,8 @@ export type ResearchRecord = {
   summary: string;
   skillsAndTopics: string[];
   /** "none_listed": the portfolio lists no publication for this record. */
-  publicationStatus: "none_listed";
-  publications: { title: string; url: string }[];
+  publicationStatus: "listed" | "none_listed";
+  publications: Publication[];
   portfolioUrl: string;
   matchedTerms: string[];
   relevanceScore: number;
@@ -175,7 +178,7 @@ function setup(options: QueryOptions) {
 type Scored = { score: number; matchedTerms: string[] };
 
 /** Additive keyword scoring over one experience record. Deterministic. */
-export function scoreExperience(
+function scoreExperience(
   e: WorkExperience,
   query: string | undefined,
   skills: string[] | undefined,
@@ -220,11 +223,6 @@ export function scoreExperience(
   return { score, matchedTerms: [...new Set(matched)] };
 }
 
-function matchesCompany(e: WorkExperience, company: string): boolean {
-  const wanted = compact(company);
-  return wanted.length > 0 && compact(e.organization).includes(wanted);
-}
-
 type Ranked = {
   ordering: SearchResult<unknown>["ordering"];
   items: { record: WorkExperience; scored: Scored }[];
@@ -241,8 +239,10 @@ function rankExperience(
 ): Ranked {
   const hasTerms =
     Boolean(normalize(params.query ?? "")) || (params.skills ?? []).some((s) => normalize(s));
-  const company = params.company;
-  const filtered = company ? records.filter((e) => matchesCompany(e, company)) : records;
+  const company = compact(params.company ?? "");
+  const filtered = company
+    ? records.filter((e) => compact(e.organization).includes(company))
+    : records;
   const items = filtered.map((record) => ({
     record,
     scored: scoreExperience(record, params.query, params.skills),
@@ -314,7 +314,7 @@ export function findExperience(
     period: periodOf(e),
     summary: e.description,
     skillsAndTopics: [...e.tags],
-    relatedProjectIds: [],
+    relatedProjectIds: [...(e.projectIds ?? [])],
     portfolioUrl: toAbsoluteUrl("/#experience", baseUrl),
     matchedTerms: scored.matchedTerms,
     relevanceScore: scored.score,
@@ -323,7 +323,7 @@ export function findExperience(
   return { total: items.length, returned: results.length, ordering, results };
 }
 
-function toProjectDetails(p: Project, baseUrl: string): ProjectDetails {
+function toProjectDetails(p: Project, experience: WorkExperience[], baseUrl: string): ProjectDetails {
   let repositoryUrl: string | null = null;
   try {
     if (new URL(p.url).hostname === "github.com") repositoryUrl = p.url;
@@ -338,7 +338,7 @@ function toProjectDetails(p: Project, baseUrl: string): ProjectDetails {
     publicUrl: p.url,
     repositoryUrl,
     portfolioUrl: toAbsoluteUrl("/#projects", baseUrl),
-    relatedExperienceIds: [],
+    relatedExperienceIds: experience.filter((e) => e.projectIds?.includes(p.id)).map((e) => e.id),
   };
 }
 
@@ -363,7 +363,7 @@ export function getProjectDetails(
   if (params.projectId) {
     const id = params.projectId.trim().toLowerCase();
     const hit = projects.find((p) => p.id === id);
-    if (hit) return { status: "found", matchedBy: "id", project: toProjectDetails(hit, baseUrl) };
+    if (hit) return { status: "found", matchedBy: "id", project: toProjectDetails(hit, content.experience, baseUrl) };
     if (!params.projectName) return notFound();
   }
 
@@ -376,7 +376,7 @@ export function getProjectDetails(
     : projects.filter((p) => compact(p.name).includes(compact(name)));
 
   if (candidates.length === 1) {
-    return { status: "found", matchedBy: "name", project: toProjectDetails(candidates[0], baseUrl) };
+    return { status: "found", matchedBy: "name", project: toProjectDetails(candidates[0], content.experience, baseUrl) };
   }
   if (candidates.length > 1) {
     return {
@@ -386,11 +386,6 @@ export function getProjectDetails(
   }
   return notFound();
 }
-
-export const RESEARCH_CATEGORIES: readonly ResearchCategory[] = [
-  "research_internship",
-  "research_engineering",
-];
 
 function isResearch(e: WorkExperience): e is WorkExperience & { category: ResearchCategory } {
   return (RESEARCH_CATEGORIES as readonly string[]).includes(e.category);
@@ -418,8 +413,8 @@ export function getResearch(
       period: periodOf(e),
       summary: e.description,
       skillsAndTopics: [...e.tags],
-      publicationStatus: "none_listed" as const,
-      publications: [],
+      publicationStatus: e.publications?.length ? ("listed" as const) : ("none_listed" as const),
+      publications: (e.publications ?? []).map(({ title, url }) => ({ title, url })),
       portfolioUrl: toAbsoluteUrl("/#experience", baseUrl),
       matchedTerms: scored.matchedTerms,
       relevanceScore: scored.score,

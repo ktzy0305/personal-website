@@ -61,7 +61,7 @@ and `openWorldHint: false`. Inputs reject unknown keys. Strings are trimmed and 
 | `get_profile` | none | `name, headline, titles[], tagline, summary, currentRoles[], education[], technicalSkills[], availability, profileLinks[], websiteUrl` |
 | `find_experience` | `query?` (≤200), `skills?` (≤10 × ≤60), `company?` (≤100), `limit?` (1–20, default 5) | `total, returned, ordering, results[]` with `id, organization, role, category, period, summary, skillsAndTopics, relatedProjectIds, portfolioUrl, matchedTerms, relevanceScore` |
 | `get_project_details` | `projectId?` and/or `projectName?` (at least one) | `matchedBy, id, name, summary, skillsAndTopics, publicUrl, repositoryUrl \| null, portfolioUrl, relatedExperienceIds`. Errors: `PROJECT_NOT_FOUND`, `AMBIGUOUS_PROJECT` (`suggestions` = IDs) |
-| `get_research` | `query?`, `topic?`, `type?` (`research_internship` \| `research_engineering`), `limit?` | like `find_experience`, plus `title, institution, publicationStatus` (`none_listed`) and `publications[]` |
+| `get_research` | `query?`, `topic?`, `type?` (`research_internship` \| `research_engineering`), `limit?` | like `find_experience`, plus `title, institution, publicationStatus` (`listed` \| `none_listed`) and `publications[]` |
 | `get_resume` | none | `title, url` (absolute), `format, mimeType, language, lastUpdated, version` (unrecorded fields are `null`). Error: `RESUME_UNAVAILABLE` |
 | `get_contact` | none | `email \| null, professionalProfiles[], otherProfiles[], websiteUrl, note` |
 

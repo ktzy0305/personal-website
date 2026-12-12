@@ -288,3 +288,32 @@ describe("missing optional data", () => {
     expect(() => resolveBaseUrl("not a url")).toThrow();
   });
 });
+
+describe("data-driven links and publications", () => {
+  const research = portfolioContent.experience.find((e) => e.id === "astar-llm-research-intern")!;
+  const content: PortfolioContent = {
+    ...portfolioContent,
+    experience: portfolioContent.experience.map((e) =>
+      e.id === research.id
+        ? {
+            ...e,
+            projectIds: ["volunteerus"],
+            publications: [{ title: "A Paper", url: "https://example.org/paper" }],
+          }
+        : e,
+    ),
+  };
+
+  it("lists publications and reports them as listed", () => {
+    const hit = getResearch({}, { content, baseUrl: BASE }).results.find((r) => r.id === research.id);
+    expect(hit?.publicationStatus).toBe("listed");
+    expect(hit?.publications).toEqual([{ title: "A Paper", url: "https://example.org/paper" }]);
+  });
+
+  it("links experience to projects and derives the reverse link", () => {
+    const exp = findExperience({ company: research.organization }, { content, baseUrl: BASE });
+    expect(exp.results.find((r) => r.id === research.id)?.relatedProjectIds).toEqual(["volunteerus"]);
+    const project = getProjectDetails({ projectId: "volunteerus" }, { content, baseUrl: BASE });
+    expect(project.status === "found" && project.project.relatedExperienceIds).toEqual([research.id]);
+  });
+});

@@ -1,9 +1,11 @@
 /**
  * Builds /llms.txt (https://llmstxt.org) from the same portfolio content the
- * pages and WebMCP tools use. Pure: callers pass in posts/notes metadata.
+ * pages and WebMCP tools use. Pure: callers pass in posts/notes metadata and
+ * the registered WebMCP tool names.
  */
 import { portfolioContent, type PortfolioContent } from "./content";
 import { getContact, getProfile, getResume, resolveBaseUrl, toAbsoluteUrl } from "./queries";
+import { RESEARCH_CATEGORIES, type ExperienceCategory } from "@/types/workexperience";
 
 export type LinkedEntry = { id: string; title: string; description?: string; date?: string };
 
@@ -11,6 +13,8 @@ export type LlmsTxtInput = {
   content?: PortfolioContent;
   posts?: LinkedEntry[];
   notes?: LinkedEntry[];
+  /** Names of the WebMCP tools to advertise; the sentence is omitted when empty. */
+  toolNames?: readonly string[];
 };
 
 /** Collapse whitespace/newlines so each entry stays on one Markdown line. */
@@ -18,10 +22,9 @@ const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 /** Keep link text from breaking Markdown link syntax. */
 const linkText = (s: string) => oneLine(s).replace(/[[\]]/g, "");
 
-const CATEGORY_LABEL: Record<string, string> = {
-  research_internship: "research internship",
-  research_engineering: "research engineering",
-};
+/** Research roles get a label ("research_internship" → "research internship"); industry roles none. */
+const categoryLabel = (c: ExperienceCategory) =>
+  (RESEARCH_CATEGORIES as readonly string[]).includes(c) ? c.replace(/_/g, " ") : undefined;
 
 export function buildLlmsTxt(input: LlmsTxtInput = {}): string {
   const content = input.content ?? portfolioContent;
@@ -47,17 +50,18 @@ export function buildLlmsTxt(input: LlmsTxtInput = {}): string {
   ].filter(Boolean);
   if (facts.length) lines.push("", ...facts);
 
-  lines.push(
-    "",
-    "Structured data is also available to in-browser AI agents as read-only WebMCP tools " +
-      "(get_profile, find_experience, get_project_details, get_research, get_resume, get_contact) " +
-      `when ${baseUrl} is open in a WebMCP-capable browser.`,
-  );
+  if (input.toolNames?.length) {
+    lines.push(
+      "",
+      "Structured data is also available to in-browser AI agents as read-only WebMCP tools " +
+        `(${input.toolNames.join(", ")}) when ${baseUrl} is open in a WebMCP-capable browser.`,
+    );
+  }
 
   section(
     "Experience",
-    [...content.experience].map((e) => {
-      const label = CATEGORY_LABEL[e.category];
+    content.experience.map((e) => {
+      const label = categoryLabel(e.category);
       return (
         `- [${linkText(`${e.role}, ${e.organization}`)}](${url("/#experience")}): ` +
         `${e.start} – ${e.end}${label ? ` (${label})` : ""}. ${oneLine(e.description)}` +

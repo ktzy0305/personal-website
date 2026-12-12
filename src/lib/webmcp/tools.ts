@@ -14,7 +14,6 @@ import {
   getResearch,
   getResume,
   type QueryOptions,
-  type ResearchCategory,
 } from "@/lib/portfolio/queries";
 import {
   findExperienceInputSchema,
@@ -128,17 +127,12 @@ export const getResearchTool: ToolDefinition<typeof getResearchInputSchema> = {
   title: "Get research experience",
   description:
     "Retrieve the website owner's research roles (research internships and research engineering " +
-    "positions), optionally filtered by query, topic or type. publicationStatus is 'none_listed' " +
-    "when the website lists no publication; no publication is claimed beyond what is listed.",
+    "positions), optionally filtered by query, topic or type. Each record lists its publications; " +
+    "publicationStatus is 'none_listed' when the website lists none, and nothing beyond what is listed is claimed.",
   inputSchema: getResearchInputSchema,
   outputSchema: toOutputJsonSchema(outputSchemas.get_research),
   execute: (input, options) =>
-    ok(
-      getResearch(
-        { ...input, type: input.type as ResearchCategory | undefined },
-        runtimeOptions(options),
-      ),
-    ),
+    ok(getResearch(input, runtimeOptions(options))),
 };
 
 export const getResumeTool: ToolDefinition<typeof noInputSchema> = {

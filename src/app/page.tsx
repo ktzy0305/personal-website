@@ -2,15 +2,12 @@ import ExperienceComponent from "@/components/experience";
 import HomeIntro from "@/components/home-intro";
 import ProjectComponent from "@/components/project";
 import SectionLabel from "@/components/section-label";
-import { loadExperienceData, loadProjectsData } from "@/lib/dataLoader";
 import { WorkExperience } from "@/types/workexperience";
 import { Project } from "@/types/project";
-import { portfolioContent } from "@/lib/portfolio/content";
+import { experience, profile, projects } from "@/lib/portfolio/content";
 
 export default function Home() {
-  const experience = loadExperienceData();
-  const projects = loadProjectsData();
-  const { about } = portfolioContent.profile;
+  const { about } = profile;
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-12 px-6 sm:px-8 lg:flex-row lg:gap-16 lg:px-12">

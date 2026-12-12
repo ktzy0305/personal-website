@@ -7,7 +7,8 @@
  * be plain JSON Schema). Tests parse real results with the same Zod schemas.
  */
 import { z } from "zod";
-import { MAX_LIMIT, DEFAULT_LIMIT, RESEARCH_CATEGORIES } from "@/lib/portfolio/queries";
+import { MAX_LIMIT, DEFAULT_LIMIT } from "@/lib/portfolio/queries";
+import { EXPERIENCE_CATEGORIES, RESEARCH_CATEGORIES } from "@/types/workexperience";
 
 // ---------------------------------------------------------------------------
 // Inputs (untrusted: bounded lengths, sizes and limits; unknown keys rejected)
@@ -68,7 +69,7 @@ export const getResearchInputSchema = z
     query: searchText(200, "Free-text keywords.").optional(),
     topic: searchText(100, "Research domain or topic, e.g. 'LLM'.").optional(),
     type: z
-      .enum(RESEARCH_CATEGORIES as [string, ...string[]])
+      .enum(RESEARCH_CATEGORIES)
       .describe("Research category present in the portfolio.")
       .optional(),
     limit: limit.optional(),
@@ -113,7 +114,7 @@ export const experienceRecord = z.object({
   id: z.string(),
   organization: z.string(),
   role: z.string(),
-  category: z.enum(["industry", "research_internship", "research_engineering"]),
+  category: z.enum(EXPERIENCE_CATEGORIES),
   period,
   summary: z.string(),
   skillsAndTopics: z.array(z.string()),
@@ -140,12 +141,12 @@ export const researchRecord = z.object({
   id: z.string(),
   title: z.string(),
   institution: z.string(),
-  category: z.enum(["research_internship", "research_engineering"]),
+  category: z.enum(RESEARCH_CATEGORIES),
   period,
   summary: z.string(),
   skillsAndTopics: z.array(z.string()),
   publicationStatus: z
-    .literal("none_listed")
+    .enum(["listed", "none_listed"])
     .describe("'none_listed' means the portfolio lists no publication for this record."),
   publications: z.array(z.object({ title: z.string(), url: z.string() })),
   portfolioUrl: z.string(),

@@ -1,9 +1,13 @@
 /**
  * Single source of truth for portfolio content.
  *
- * Both the rendered pages (via dataLoader / direct imports) and the WebMCP
- * tools read from these JSON files, so editing data/*.json updates both.
- * Static imports keep this usable on the server and in the browser.
+ * Both the rendered pages and the WebMCP tools read from these JSON files, so
+ * editing data/*.json updates both. Static imports keep this usable on the
+ * server and in the browser.
+ *
+ * Pages and routes import the named exports (`profile`, `experience`,
+ * `projects`). The query and llms.txt layers default to `portfolioContent`
+ * but accept a `content` override so tests can inject fixtures.
  */
 import experienceJson from "../../../data/experience.json";
 import projectsJson from "../../../data/projects.json";

@@ -1,12 +1,14 @@
 import { loadModuleData } from "@/lib/dataLoader";
 import { buildLlmsTxt } from "@/lib/portfolio/llms";
 import { getSortedPostsData } from "@/lib/posts";
+import { portfolioTools } from "@/lib/webmcp/tools";
 
 // Generated once at build time from data/, posts/ and data/modules.json.
 export const dynamic = "force-static";
 
 export function GET() {
   const body = buildLlmsTxt({
+    toolNames: portfolioTools.map((t) => t.name),
     posts: getSortedPostsData().map(({ id, title, description, date }) => ({
       id,
       title,
