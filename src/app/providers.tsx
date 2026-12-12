@@ -2,6 +2,7 @@
 
 import { ReactNode } from "react";
 import { ThemeProvider } from "next-themes";
+import PortfolioWebMCPProvider from "@/components/webmcp/PortfolioWebMCPProvider";
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export default function Providers({ children }: { children: ReactNode }) {
       disableTransitionOnChange
     >
       {children}
+      <PortfolioWebMCPProvider />
     </ThemeProvider>
   );
 }

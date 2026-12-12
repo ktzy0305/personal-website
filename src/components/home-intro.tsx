@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Typed from "typed.js";
 import SocialMediaIcons from "@/components/social";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { profile } from "@/lib/portfolio/content";
 
 export default function HomeIntro() {
   const title = useRef<HTMLSpanElement | null>(null);
@@ -14,7 +15,7 @@ export default function HomeIntro() {
     }
 
     const typedTitle = new Typed(title.current, {
-      strings: ["Software Engineer", "AI Engineer", "ML Researcher"],
+      strings: profile.rotatingTitles,
       typeSpeed: 55,
       backSpeed: 30,
       backDelay: 1600,
@@ -49,7 +50,7 @@ export default function HomeIntro() {
 
       <div className="animate-fade-up [animation-delay:80ms]">
         <h1 className="font-display text-4xl font-bold tracking-tight lg:text-5xl">
-          Kevin Toh
+          {profile.name}
         </h1>
         <p className="mt-2 font-mono text-sm text-brand">
           <span ref={title} />
@@ -57,8 +58,7 @@ export default function HomeIntro() {
       </div>
 
       <p className="max-w-sm text-sm leading-relaxed text-muted-foreground animate-fade-up [animation-delay:160ms]">
-        Turning deep-learning research into systems that ship and actually
-        help people.
+        {profile.tagline}
       </p>
 
       <div className="flex flex-col gap-5 animate-fade-up [animation-delay:240ms]">
@@ -67,7 +67,7 @@ export default function HomeIntro() {
             <span className="absolute inline-flex h-full w-full rounded-full bg-brand [animation:brand-pulse_2s_ease-in-out_infinite]" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
           </span>
-          Open to collaborations
+          {profile.availability}
         </span>
         <SocialMediaIcons />
       </div>

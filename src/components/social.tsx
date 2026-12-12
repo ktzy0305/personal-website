@@ -1,18 +1,18 @@
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import { FaGithub, FaLinkedin, FaInstagram, FaLink } from "react-icons/fa";
+import { profile } from "@/lib/portfolio/content";
 
-const links = [
-  { href: "https://github.com/ktzy0305", label: "GitHub", Icon: FaGithub },
-  {
-    href: "https://www.linkedin.com/in/kevintohhh/",
-    label: "LinkedIn",
-    Icon: FaLinkedin,
-  },
-  {
-    href: "https://www.instagram.com/kevintohhh",
-    label: "Instagram",
-    Icon: FaInstagram,
-  },
-];
+const icons: Record<string, IconType> = {
+  github: FaGithub,
+  linkedin: FaLinkedin,
+  instagram: FaInstagram,
+};
+
+const links = profile.socialLinks.map((link) => ({
+  href: link.url,
+  label: link.label,
+  Icon: icons[link.id] ?? FaLink,
+}));
 
 export default function SocialMediaIcons() {
   return (
